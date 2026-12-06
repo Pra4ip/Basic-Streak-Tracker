@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="A private daily habits, sleep and wellness tracker.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>GLOWUP — Daily Reset</title>
+<style>
+:root{color-scheme:dark;--bg:#090909;--panel:#141414;--panel2:#1c1b18;--gold:#d8b56a;--gold2:#f0d99c;--muted:#a49d8e;--line:#302b21;--green:#8bc49b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#211b10 0,#090909 46%);color:#f5f0e5;font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:env(safe-area-inset-top) 16px calc(28px + env(safe-area-inset-bottom))}
+.app{max-width:720px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:22px 2px 16px}.brand{font-weight:900;letter-spacing:.2em;font-size:20px}.brand span{color:var(--gold)}.sub{font-size:10px;letter-spacing:.2em;color:var(--muted);margin-top:3px}.date{color:var(--muted);font-size:12px;text-align:right}.tabs{display:flex;gap:7px;overflow:auto;padding:4px 0 15px}.tab{border:1px solid var(--line);background:#111;color:var(--muted);padding:9px 14px;border-radius:30px;white-space:nowrap;font-weight:650}.tab.active{background:var(--gold);color:#17130b;border-color:var(--gold)}
+.card{background:linear-gradient(145deg,#191713,#111);border:1px solid var(--line);border-radius:19px;padding:17px;margin:0 0 13px;box-shadow:0 10px 30px #0005}.hero{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}.eyebrow{color:var(--muted);font-size:10px;letter-spacing:.17em;text-transform:uppercase}.big{font-size:35px;font-weight:850;letter-spacing:-.04em;margin:2px 0}.gold{color:var(--gold2)}.ring{width:82px;height:82px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gold) var(--p,0%),#393226 0);position:relative}.ring:before{content:"";position:absolute;inset:7px;background:#171512;border-radius:50%}.ring b{position:relative;font-size:17px}.section-title{font-size:16px;font-weight:800;margin:2px 0 12px}.muted{color:var(--muted)}.habit{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid #ffffff0c}.habit:last-child{border:0}.check{width:25px;height:25px;border:1px solid #675a3c;border-radius:8px;background:#17140e;color:#17130b;font-size:16px;display:grid;place-items:center;flex:none}.check.done{background:var(--gold);border-color:var(--gold)}.habit-name{flex:1}.habit small{display:block;color:var(--muted);font-size:11px}.pill{font-size:10px;color:var(--gold);border:1px solid #655332;border-radius:20px;padding:3px 8px}.btn{background:var(--gold);color:#17130b;border:0;border-radius:12px;padding:11px 14px;font-weight:800}.btn.secondary{background:#252117;color:var(--gold2);border:1px solid var(--line)}.btn.danger{background:#33201c;color:#efb2a5}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.field{background:#0d0d0c;color:#f5f0e5;border:1px solid #403827;border-radius:10px;padding:10px;min-width:0}input[type=time],input[type=date],input[type=number],input[type=text]{width:100%}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field-wrap label{display:block;font-size:11px;color:var(--muted);margin:0 0 5px}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#0d0d0c;border:1px solid var(--line);border-radius:12px;padding:11px}.stat b{font-size:21px;display:block}.stat span{font-size:10px;color:var(--muted)}canvas{width:100%;height:170px;display:block}.hidden{display:none!important}.note{font-size:11px;color:var(--muted)}.reminder{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #ffffff10}.switch{accent-color:var(--gold);width:18px;height:18px}footer{text-align:center;color:#766e60;font-size:10px;padding:15px}
+@media(min-width:600px){body{padding-top:24px}.card{padding:20px}.brand{font-size:23px}}
+</style>
+</head>
+<body><main class="app">
+<header class="top"><div><div class="brand">GLOW<span>UP.</span></div><div class="sub">YOUR DAILY RESET</div></div><div class="date" id="today"></div></header>
+<nav class="tabs">
+<button class="tab active" data-tab="today">Today</button><button class="tab" data-tab="sleep">Sleep</button><button class="tab" data-tab="progress">Progress</button><button class="tab" data-tab="reminders">Reminders</button>
+</nav>
+<section id="today" class="page">
+<div class="card hero"><div><div class="eyebrow">TODAY'S CONSISTENCY</div><div class="big"><span id="doneCount">0</span><span class="muted"> / <span id="totalCount">9</span></span></div><div class="muted" id="encourage">Small steps. Repeat tomorrow.</div></div><div class="ring" id="ring"><b id="percent">0%</b></div></div>
+<div class="card"><div class="section-title">Daily habits <span class="pill" id="dayLabel">DAY 1</span></div><div id="habits"></div></div>
+<div class="card"><div class="section-title">Quick sleep log</div><div class="grid2"><div class="field-wrap"><label for="bed">Bedtime</label><input class="field" id="bed" type="time" value="21:30"></div><div class="field-wrap"><label for="wake">Wake-up</label><input class="field" id="wake" type="time" value="06:10"></div></div><div class="row" style="justify-content:space-between;margin-top:12px"><span class="muted">Sleep duration</span><b class="gold" id="sleepDuration">8h 40m</b></div><button class="btn" style="width:100%;margin-top:12px" id="saveSleep">Save sleep</button></div>
+</section>
+<section id="sleep" class="page hidden">
+<div class="card"><div class="section-title">Sleep target</div><div class="grid2"><div class="field-wrap"><label>Target hours</label><input class="field" type="number" min="1" max="14" step=".5" id="targetSleep" value="8.5"></div><div class="field-wrap"><label>Usual bedtime</label><input class="field" type="time" id="usualBed" value="21:30"></div></div><p class="note">For teens, a general target is 8–10 hours. Adjust this to your needs; don't stress over one imperfect night.</p></div>
+<div class="card"><div class="section-title">Last 7 nights</div><canvas id="sleepChart" width="600" height="190"></canvas><div class="note">Log your bedtime and wake-up on the Today tab.</div></div>
+<div class="card"><div class="section-title">Recent sleep logs</div><div id="sleepHistory" class="muted">No sleep logs yet.</div></div>
+</section>
+<section id="progress" class="page hidden">
+<div class="card"><div class="section-title">Your week</div><div class="statgrid"><div class="stat"><b id="weekAvg">0%</b><span>AVG. HABITS</span></div><div class="stat"><b id="streak">0</b><span>DAY STREAK</span></div><div class="stat"><b id="sleepAvg">—</b><span>AVG. SLEEP</span></div></div></div>
+<div class="card"><div class="section-title">Daily completion</div><canvas id="habitChart" width="600" height="190"></canvas></div>
+<div class="card"><div class="section-title">A note to yourself</div><p class="muted">Progress isn't a perfect streak. Missed a day? Start again today.</p><button class="btn secondary" id="export">Export my data</button></div>
+</section>
+<section id="reminders" class="page hidden">
+<div class="card"><div class="section-title">Reminders</div><p class="note">Notifications work when this app is installed or open, permission is granted, and your browser/device allows them. Browser reminders are not guaranteed when the app is closed.</p><button class="btn" id="enableNotifications">Enable notifications</button><div id="permission" class="note" style="margin-top:8px"></div></div>
+<div class="card"><div class="section-title">Daily reminder times</div><div id="reminderList"></div><div class="row" style="margin-top:12px"><input class="field" id="newReminderName" type="text" placeholder="Reminder name" style="flex:1"><input class="field" id="newReminderTime" type="time" value="20:30" style="width:112px"><button class="btn" id="addReminder">Add</button></div><p class="note">The app checks reminders while it is open. For reliable alarms when closed, use your phone's Clock app.</p></div>
+</section>
+<footer>PRIVATE BY DESIGN · DATA SAVED ON THIS DEVICE</footer>
+</main>
+<script src="app.js"></script>
+</body></html>
